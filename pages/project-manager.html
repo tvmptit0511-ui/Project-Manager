@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Dự Án</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/shared.css">
+    <link rel="stylesheet" href="/css/project-manager.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">Quản Lý Dự Án</div>
+        <div class="navbar-links">
+            <a class="nav-link active" href="/pages/project-manager.html">Dự Án</a>
+            <a class="nav-link" href="/pages/my-task.html">Nhiệm Vụ của tôi</a>
+            <button class="nav-link logout-btn" id="logoutBtn">Đăng Xuất</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <h2>Quản Lý Dự Án Nhóm</h2>
+
+            <div class="top-bar">
+                <button id="addProjectBtn">+ Thêm Dự Án</button>
+                <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm dự án...">
+            </div>
+
+            <h3>Danh Sách Dự Án</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th id="nameProject">Tên Dự Án</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="projectList"></tbody>
+            </table>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: THÊM / SỬA DỰ ÁN -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Thêm / Sửa dự án</h3>
+                <span class="close" onclick="closeProjectModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <label>Tên dự án</label>
+                <input type="text" id="projectName" placeholder="Nhập tên dự án...">
+                <label>Mô tả dự án</label>
+                <textarea id="projectDesc" placeholder="Nhập mô tả..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeProjectModal()">Huỷ</button>
+                <button class="save-btn" onclick="saveProject()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: XÁC NHẬN XOÁ -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3>Xác nhận xoá</h3>
+                <span class="close" onclick="closeDeleteModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="delete-warning">
+                    <div class="delete-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fa5252" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+                            <path d="M9 6V4h6v2"/>
+                        </svg>
+                    </div>
+                    <p class="delete-text">Bạn chắc chắn muốn xoá dự án này? Hành động này không thể hoàn tác.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeDeleteModal()">Huỷ</button>
+                <button class="delete-btn" onclick="confirmDelete()">Xoá</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2025 Team Management. All rights reserved.</footer>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/project-manager.js"></script>
+</body>
+</html>

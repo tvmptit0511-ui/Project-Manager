@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhiệm Vụ Của Tôi — Quản Lý Dự Án</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/shared.css">
+    <link rel="stylesheet" href="/css/my-task.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-brand">Quản Lý Dự Án</div>
+    <div class="navbar-links">
+        <a href="/pages/project-manager.html" class="nav-link">Dự Án</a>
+        <a href="/pages/my-task.html" class="nav-link active">Nhiệm Vụ của tôi</a>
+        <button id="logoutBtn" class="nav-link logout-btn">Đăng Xuất</button>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-content">
+    <div class="page-header">
+        <h1 class="page-title">Quản lý nhiệm vụ</h1>
+        <button class="btn btn-primary" id="addTaskBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Thêm Nhiệm Vụ
+        </button>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="sort-wrapper">
+                <select id="sortSelect" class="sort-select">
+                    <option value="">Sắp xếp theo</option>
+                    <option value="priority-asc">Độ ưu tiên: Thấp → Cao</option>
+                    <option value="priority-desc">Độ ưu tiên: Cao → Thấp</option>
+                    <option value="status">Trạng thái</option>
+                    <option value="deadline">Hạn chót gần nhất</option>
+                    <option value="progress">Tiến độ</option>
+                </select>
+                <svg class="sort-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </div>
+        </div>
+        <div class="toolbar-right">
+            <div class="search-wrapper">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm nhiệm vụ..."/>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th class="col-name">Tên Nhiệm Vụ</th>
+                    <th class="col-priority">Độ ưu tiên</th>
+                    <th class="col-status">Trạng thái</th>
+                    <th class="col-start">Ngày Bắt Đầu</th>
+                    <th class="col-deadline">Hạn Chót</th>
+                    <th class="col-progress">Tiến độ</th>
+                    <th class="col-action">Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state" style="display:none">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/>
+            </svg>
+            <p>Không tìm thấy nhiệm vụ nào</p>
+        </div>
+    </div>
+</main>
+
+<!-- MODAL THÊM / SỬA -->
+<div id="taskModal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle">Thêm Nhiệm Vụ</h2>
+            <button class="modal-close" onclick="closeTaskModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group full">
+                    <label class="form-label">Tên nhiệm vụ <span class="required">*</span></label>
+                    <input type="text" id="taskName" class="form-control" placeholder="Nhập tên nhiệm vụ..."/>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Dự án <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="taskProject" class="form-control form-select">
+                            <option value="">-- Chọn dự án --</option>
+                        </select>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Độ ưu tiên <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="taskPriority" class="form-control form-select">
+                            <option value="">-- Chọn --</option>
+                            <option value="low">Thấp</option>
+                            <option value="medium">Trung bình</option>
+                            <option value="high">Cao</option>
+                        </select>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Trạng thái <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="taskStatus" class="form-control form-select">
+                            <option value="">-- Chọn --</option>
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tiến độ <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="taskProgress" class="form-control form-select">
+                            <option value="">-- Chọn --</option>
+                            <option value="on-track">Đúng tiến độ</option>
+                            <option value="at-risk">Có rủi ro</option>
+                            <option value="delayed">Trễ hạn</option>
+                        </select>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Ngày bắt đầu <span class="required">*</span></label>
+                    <input type="date" id="taskStartDate" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Hạn chót <span class="required">*</span></label>
+                    <input type="date" id="taskDeadline" class="form-control"/>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="closeTaskModal()">Huỷ</button>
+            <button class="btn btn-primary" onclick="saveTask()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Lưu
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL XOÁ -->
+<div id="deleteModal" class="modal-overlay" style="display:none">
+    <div class="modal-box modal-box--sm">
+        <div class="modal-header">
+            <h2 class="modal-title">Xác nhận xoá</h2>
+            <button class="modal-close" onclick="closeDeleteModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="delete-warning">
+                <div class="delete-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fa5252" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+                        <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+                    </svg>
+                </div>
+                <p class="delete-text">Bạn có chắc chắn muốn xoá nhiệm vụ <strong id="deleteTaskName"></strong> không? Hành động này không thể hoàn tác.</p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="closeDeleteModal()">Huỷ</button>
+            <button class="btn btn-danger" onclick="confirmDelete()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+                </svg>
+                Xoá
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ĐỔI TRẠNG THÁI (FIX #5) -->
+<div id="statusModal" class="modal-overlay" style="display:none">
+    <div class="modal-box modal-box--sm">
+        <div class="modal-header">
+            <h2 class="modal-title">Xác nhận đổi trạng thái</h2>
+            <button class="modal-close" onclick="closeStatusModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="delete-warning">
+                <div class="delete-icon" style="background:#e7f5ff;border-color:#a5d8ff;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1971c2" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                </div>
+                <p class="delete-text">
+                    Bạn muốn đổi trạng thái từ
+                    <strong id="statusModalCurrentLabel"></strong>
+                    sang
+                    <strong id="statusModalNewLabel"></strong>?
+                </p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-cancel" onclick="closeStatusModal()">Huỷ</button>
+            <button class="btn btn-primary" onclick="confirmStatusChange()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Xác nhận
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">© 2025 Team Management. All rights reserved.</footer>
+
+<script src="/js/auth.js"></script>
+<script src="/js/my-task.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* ==========================================================
+   LOGIN.CSS — đồng bộ design system
+   ========================================================== */
+@import url('../css/shared.css');
+
+body {
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+}
+
+.container { width: 100%; max-width: 440px; padding: 24px; }
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.5px;
+}
+.subtitle {
+  text-align: center;
+  color: rgba(255,255,255,.55);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: var(--surface);
+  padding: 36px 32px 28px;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+input {
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  padding: 0 38px 0 12px;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  background: #fafafa;
+}
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(25,113,194,.12);
+  background: #fff;
+}
+input.input-error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(250,82,82,.10);
+}
+
+.error { display: block; font-size: 12.5px; color: var(--danger); font-weight: 500; margin-top: 5px; }
+
+.success-icon {
+  position: absolute;
+  right: 11px;
+  top: 38px;
+  color: var(--success);
+  font-weight: 700;
+  font-size: 16px;
+  display: none;
+}
+
+/* Password Box */
+.password-box { position: relative; }
+.password-box input { width: 100%; padding: 0 40px 0 12px; }
+.password-box i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 15px;
+  transition: color .2s;
+}
+.password-box i:hover { color: var(--primary); }
+
+/* Submit button */
+button[type="submit"] {
+  width: 100%;
+  height: 44px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: var(--transition);
+  box-shadow: 0 3px 10px rgba(25,113,194,.32);
+  letter-spacing: .2px;
+}
+button[type="submit"]:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 5px 16px rgba(25,113,194,.42);
+  transform: translateY(-1px);
+}
+button[type="submit"]:active { transform: scale(.98); }
+
+p {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+a { color: var(--primary); text-decoration: none; font-weight: 600; }
+a:hover { color: var(--primary-hover); text-decoration: underline; }
+
+/* ── Success Modal ── */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; justify-content: center; align-items: center; }
+
+.modal-box {
+  background: var(--surface);
+  padding: 40px 32px 32px;
+  border-radius: 14px;
+  text-align: center;
+  width: 340px;
+  box-shadow: var(--shadow-lg);
+  animation: modalSlideUp .3s cubic-bezier(.21,1.02,.73,1);
+}
+
+.icon {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: var(--success-light);
+  border: 2.5px solid #b2f2bb;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 30px;
+  color: var(--success);
+}
+
+.modal-box h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.modal-box p  { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+
+/* ── Success Modal Button ── */
+.modal-box button#goDashboard {
+  width: 100%; /* Căng ngang ra nhìn sẽ cân đối và hiện đại hơn trong modal nhỏ */
+  padding: 12px 24px;
+  margin-top: 10px;
+  background: var(--primary);
+  color: #ffffff; /* Sửa lỗi chữ đen */
+  border: none;   /* Xóa viền đen mặc định của trình duyệt */
+  border-radius: var(--radius-sm, 8px); /* Đồng bộ độ bo góc */
+  font-family: var(--font, 'Inter', sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(25, 113, 194, 0.25);
+  transition: all 0.3s ease;
+  
+  /* Căn giữa text và mũi tên */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Hiệu ứng khi di chuột (Hover) */
+.modal-box button#goDashboard:hover { 
+  background: var(--primary-hover); 
+  box-shadow: 0 6px 16px rgba(25, 113, 194, 0.35);
+  transform: translateY(-2px); /* Hiệu ứng nẩy lên nhẹ */
+}
+
+/* Hiệu ứng khi bấm (Active) */
+.modal-box button#goDashboard:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(25, 113, 194, 0.25);
+}

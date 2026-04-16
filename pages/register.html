@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký — Quản Lý Dự Án</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/shared.css">
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Tạo tài khoản</h1>
+        <p class="subtitle">Đăng ký để bắt đầu quản lý dự án</p>
+
+        <div class="card">
+            <form id="registerForm" novalidate>
+
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Họ và tên" autocomplete="name">
+                    <small class="error"></small>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="email" placeholder="Địa chỉ email" autocomplete="email">
+                    <small class="error"></small>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Mật khẩu" autocomplete="new-password">
+                    <small class="error"></small>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="confirmPassword" placeholder="Xác nhận mật khẩu" autocomplete="new-password">
+                    <small class="error"></small>
+                </div>
+
+                <button type="submit">Đăng ký</button>
+            </form>
+
+            <p>Đã có tài khoản? <a href="/pages/login.html">Đăng nhập</a></p>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="successModal" class="modal">
+        <div class="modal-box">
+            <div class="icon">✔</div>
+            <h2>Đăng ký thành công!</h2>
+            <p>Tài khoản của bạn đã được tạo</p>
+            <button id="loginBtn">Đến trang đăng nhập →</button>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/register.js"></script>
+</body>
+</html>

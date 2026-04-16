@@ -1,0 +1,211 @@
+/* ==========================================================
+   DASHBOARD.CSS — đồng bộ design system
+   ========================================================== */
+@import url('../css/shared.css');
+
+/* ── Main Layout ── */
+.main-content { flex: 1; }
+
+.container {
+  max-width: 960px;
+  margin: 32px auto;
+  background: var(--surface);
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+
+.container h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: -.3px;
+}
+
+/* ── Top Bar ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+#addProjectBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(25,113,194,.26);
+  white-space: nowrap;
+}
+#addProjectBtn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(25,113,194,.36);
+}
+#addProjectBtn:active { transform: scale(.97); }
+
+#searchInput {
+  padding: 9px 14px;
+  width: 240px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+#searchInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(25,113,194,.12);
+  background: #fff;
+}
+#searchInput::placeholder { color: var(--text-muted); }
+
+/* ── Table ── */
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  margin-bottom: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+thead tr { background: var(--navbar-bg); }
+thead th {
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 12px 14px;
+  text-align: left;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+#nameProject { text-align: left; }
+
+th:nth-child(1), td:nth-child(1) { width: 70px; text-align: center; }
+th:nth-child(2), td:nth-child(2) { width: auto; }
+th:nth-child(3), td:nth-child(3) { width: 230px; }
+
+tbody td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f8fbff; }
+
+/* ── Action Buttons ── */
+.action {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.action button {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.action button:active { transform: scale(.96); }
+
+button.edit {
+  background: #fff3bf;
+  color: #7d5900;
+  border: 1px solid #ffe066;
+}
+button.edit:hover { background: #ffe066; }
+
+button.delete {
+  background: var(--danger-light);
+  color: #c92a2a;
+  border: 1px solid #ffc9c9;
+}
+button.delete:hover { background: #ffc9c9; }
+
+button.detail {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid #a5d8ff;
+}
+button.detail:hover { background: #a5d8ff; }
+
+/* ── Pagination ── */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+  gap: 6px;
+}
+
+.pagination button {
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 500;
+  background: #f1f3f5;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 6px 13px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 36px;
+}
+.pagination button:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.pagination button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(25,113,194,.28);
+}
+.pagination span {
+  color: var(--text-muted);
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+/* ── Error label in modal ── */
+#errorName { color: var(--danger); font-size: 12.5px; margin-top: 4px; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .container { margin: 16px; padding: 20px 16px; }
+  .top-bar { flex-wrap: wrap; }
+  #searchInput { width: 100%; }
+  th:nth-child(1), td:nth-child(1) { display: none; }
+  .action { justify-content: flex-start; flex-wrap: wrap; }
+}

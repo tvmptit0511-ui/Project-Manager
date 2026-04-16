@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Dự Án — Quản Lý Dự Án</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/project-details.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Quản Lý Dự Án</div>
+        <div class="menu">
+            <a href="project-manager.html">Dự Án</a>
+            <a class="active" href="#">Chi Tiết Dự Án</a>
+            <button id="logoutBtn">Đăng Xuất</button>
+        </div>
+    </nav>
+
+    <div class="main">
+
+        <!-- PROJECT HEADER -->
+        <div class="project-header">
+            <div class="project-info">
+                <h2 id="projectName">Đang tải...</h2>
+                <p id="projectDesc">Đang tải mô tả...</p>
+            </div>
+            <div class="member-section">
+                <div class="member-title">
+                    <span>Thành viên</span>
+                    <button class="add-member" onclick="openAddMemberModal()">+ Thêm thành viên</button>
+                </div>
+                <div class="member-list" id="memberList"></div>
+            </div>
+        </div>
+
+        <!-- TASK TOOLBAR -->
+        <div class="task-toolbar">
+            <button class="add-task" onclick="openAddTaskModal()">+ Thêm nhiệm vụ</button>
+            <div class="task-tools">
+                <select class="sort" id="sortSelect" onchange="handleSort()">
+                    <option value="">Sắp xếp theo</option>
+                    <option value="date">Ngày</option>
+                    <option value="priority">Ưu tiên</option>
+                </select>
+                <input type="text" id="searchTask" placeholder="🔍 Tìm kiếm nhiệm vụ..." oninput="handleSearch()">
+            </div>
+        </div>
+
+        <!-- TASK TABLE -->
+        <div class="task-container">
+            <h3>Danh Sách Nhiệm Vụ</h3>
+            <table id="taskTable">
+                <thead>
+                    <tr>
+                        <th>Tên Nhiệm Vụ</th>
+                        <th>Người Phụ Trách</th>
+                        <th>Ưu Tiên</th>
+                        <th>Ngày Bắt Đầu</th>
+                        <th>Hạn Chót</th>
+                        <th>Tiến Độ</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="taskTableBody"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" style="display:none;">
+                <p>Chưa có nhiệm vụ nào. Nhấn <strong>+ Thêm nhiệm vụ</strong> để bắt đầu.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL: THÊM / SỬA NHIỆM VỤ -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="taskModalTitle">Thêm Nhiệm Vụ</h3>
+                <span class="close" onclick="closeTaskModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <label>Tên nhiệm vụ</label>
+                <input type="text" id="taskName" placeholder="Nhập tên nhiệm vụ...">
+               
+<span id="errorTaskName" style="color:#e03131; font-size:13px; display:none;"></span>
+
+                <label>Người phụ trách</label>
+                <select id="taskAssignee"></select>
+
+                <label>Ưu tiên</label>
+                <select id="taskPriority">
+                    <option value="low">Thấp</option>
+                    <option value="medium">Trung bình</option>
+                    <option value="high">Cao</option>
+                </select>
+
+                <label>Ngày bắt đầu</label>
+                <input type="date" id="taskStartDate">
+
+                <label>Hạn chót</label>
+                <input type="date" id="taskDueDate">
+
+                <label>Trạng thái</label>
+                <select id="taskStatus">
+                    <option value="todo">To Do</option>
+                    <option value="inprogress">In Progress</option>
+                    <option value="pending">Pending</option>
+                    <option value="done">Done</option>
+                </select>
+
+                <label>Tiến độ</label>
+                <select id="taskProgress">
+                    <option value="ontrack">Đúng tiến độ</option>
+                    <option value="risk">Có rủi ro</option>
+                    <option value="late">Trễ hạn</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeTaskModal()">Huỷ</button>
+                <button class="save-btn" onclick="saveTask()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: XÁC NHẬN XOÁ NHIỆM VỤ -->
+    <div id="deleteTaskModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3>Xác nhận xoá</h3>
+                <span class="close" onclick="closeDeleteTaskModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="delete-warning">
+                    <div class="delete-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fa5252" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+                            <path d="M9 6V4h6v2"/>
+                        </svg>
+                    </div>
+                    <p class="delete-text">Bạn chắc chắn muốn xoá nhiệm vụ này? Hành động này không thể hoàn tác.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeDeleteTaskModal()">Huỷ</button>
+                <button class="delete-btn" onclick="confirmDeleteTask()">Xoá</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: THÊM THÀNH VIÊN -->
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3>Thêm thành viên</h3>
+                <span class="close" onclick="closeAddMemberModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <label>Email</label>
+                <input type="text" id="memberEmail" placeholder="Nhập email thành viên" oninput="validateMemberEmail()">
+                <p id="errorMemberEmail" class="error-msg" style="display:none;"></p>
+
+                <label>Vai trò</label>
+                <input type="text" id="memberRole" placeholder="Nhập vai trò">
+                <p id="errorMemberRole" class="error-msg" style="display:none;">Vai trò không được để trống</p>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeAddMemberModal()">Huỷ</button>
+                <button class="save-btn" onclick="saveNewMember()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DANH SÁCH THÀNH VIÊN -->
+    <div id="memberListModal" class="modal">
+        <div class="modal-content member-list-modal">
+            <div class="modal-header">
+                <h3>Thành viên dự án</h3>
+                <span class="close" onclick="closeMemberListModal()">×</span>
+            </div>
+            <div class="modal-body">
+                <table class="member-table">
+                    <thead>
+                        <tr>
+                            <th>Thành viên</th>
+                            <th>Vai trò</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTableBody"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeMemberListModal()">Đóng</button>
+                <button class="save-btn" onclick="saveMemberChanges()">Lưu</button>
+            </div>
+        </div>
+    </div>
+    
+
+    <footer>© 2025 Quản Lý Dự Án Nhóm. All rights reserved.</footer>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/project-details.js"></script>
+</body>
+</html>
