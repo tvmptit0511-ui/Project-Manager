@@ -673,7 +673,6 @@ function saveTask() {
         return;
     }
 
-    // ✅ Map giá trị cũ (low/todo/ontrack) → label mới (nếu HTML form vẫn dùng value cũ)
     const PRIORITY_MAP = { low: "Thấp", medium: "Trung bình", high: "Cao",
                            "Thấp": "Thấp", "Trung bình": "Trung bình", "Cao": "Cao" };
     const STATUS_MAP   = { todo: "To do", inprogress: "In progress", done: "Done",
@@ -692,7 +691,6 @@ function saveTask() {
         status:   STATUS_MAP[document.getElementById("taskStatus").value]     || document.getElementById("taskStatus").value,
     };
 
-    // Đọc lại từ localStorage tránh stale data
     projectData = JSON.parse(localStorage.getItem(projectDataKey)) || { members: [], tasks: [] };
 
     if (selectedTaskId === null) {

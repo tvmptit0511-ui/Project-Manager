@@ -1,14 +1,4 @@
-// =============================================
-//  MY-TASK.JS
-//  Schema task (localStorage):
-//    { id, taskName, assigneeId (userId số),
-//      projectId, asignDate, dueDate,
-//      priority: "Thấp"|"Trung bình"|"Cao",
-//      progress: "Đúng tiến độ"|"Có rủi ro"|"Trễ hạn",
-//      status:   "To do"|"In progress"|"Done" }
-//  Nguồn dữ liệu duy nhất: "projects" + "project_N"
-//  KHÔNG dùng projects_<username> / tasks_<username>
-// =============================================
+
 
 // ── Auth guard ────────────────────────────────
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
@@ -19,14 +9,7 @@ if (!currentUser) {
 
 const MY_EMAIL = currentUser.email;
 
-/* ─────────────────────────────────────────────
-   MIGRATION — Chuyển data cũ sang schema mới
-   · priority: low/medium/high → Thấp/Trung bình/Cao
-   · progress: ontrack/risk/late → Đúng tiến độ/Có rủi ro/Trễ hạn
-   · status: todo/inprogress/pending/done → To do/In progress/In progress/Done
-   · assigneeId: email → userId (số)
-   · Xóa các key cũ: projects_<username>, tasks_<username>
-   ───────────────────────────────────────────── */
+
 (function migrateToNewSchema() {
     const PRIORITY_MAP = { low: "Thấp", medium: "Trung bình", high: "Cao" };
     const PROGRESS_MAP = { ontrack: "Đúng tiến độ", risk: "Có rủi ro", late: "Trễ hạn" };

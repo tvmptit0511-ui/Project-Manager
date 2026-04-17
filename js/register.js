@@ -43,7 +43,7 @@ function validateEmail() {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     if (!value)                  { setError(emailInput, "Vui lòng nhập email"); return false; }
-    if (!emailRegex.test(value)) { setError(emailInput, "Email phải đúng định dạng (abc@gmail.com)"); return false; }
+    if (!emailRegex.test(value)) { setError(emailInput, "Email phải đúng định dạng (abc@example.com)"); return false; }
 
     setSuccess(emailInput);
     return true;

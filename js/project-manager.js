@@ -21,11 +21,6 @@ const searchInput   = document.getElementById("searchInput");
 let currentPage = 1;
 const rowsPerPage = 5;
 
-/* ─────────────────────────────────────────────
-   MIGRATION — Đồng bộ members[{userId,role}] vào key "projects"
-   Chạy TRƯỚC khi đọc biến projects
-   Nếu project nào có members:[] rỗng mà project_N có member thật → điền lại
-   ───────────────────────────────────────────── */
 (function migrateProjectMembers() {
     const raw = localStorage.getItem("projects");
     if (!raw) return;
@@ -70,10 +65,6 @@ const rowsPerPage = 5;
     console.log("✅ [migration] projects: members[] đã được đồng bộ {userId, role}");
 })();
 
-/* ─────────────────────────────────────────────
-   MIGRATION — name → projectName (data cũ trong localStorage)
-   Chạy TRƯỚC khi đọc biến projects
-   ───────────────────────────────────────────── */
 (function migrateProjectsSchema() {
     const raw = localStorage.getItem("projects");
     if (!raw) return;
@@ -104,7 +95,6 @@ const rowsPerPage = 5;
     console.log("✅ [migration] projects: name → projectName");
 })();
 
-// ── Data (đọc SAU migration) ───────────────────
 const projectKey = "projects";
 let projects = JSON.parse(localStorage.getItem(projectKey)) || [];
 
@@ -123,11 +113,7 @@ function escapeHtml(str) {
         .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-/* ─────────────────────────────────────────────
-   RBAC — Lọc projects hiển thị theo role
-   - admin: tất cả projects
-   - user : chỉ những project mà user là thành viên
-   ───────────────────────────────────────────── */
+
 function getVisibleProjects() {
     if (isAdmin) return [...projects];
 
@@ -360,8 +346,8 @@ function saveProject() {
         if (nameEl) { nameEl.style.borderColor = "#e03131"; nameEl.focus(); }
         return;
     }
-    if (name.length < 3 || name.length > 100) {
-        if (errEl) errEl.textContent = "Tên dự án phải từ 3 đến 100 ký tự";
+    if (name.length < 5 || name.length > 100) {
+        if (errEl) errEl.textContent = "Tên dự án phải từ 5 đến 100 ký tự";
         if (nameEl) { nameEl.style.borderColor = "#e03131"; nameEl.focus(); }
         return;
     }
@@ -419,7 +405,6 @@ function closeDeleteModal() {
 function confirmDelete() {
     if (!isAdmin) { showToast("Bạn không có quyền xoá dự án", "error"); return; }
 
-    // Lấy danh sách member của project trước khi xóa để sync
     const deletedProjectData = JSON.parse(localStorage.getItem("project_" + selectedProjectId));
 
     // Xóa data riêng của project
